@@ -31,7 +31,7 @@ nav a[aria-current]{color:var(--a);border-color:var(--a)}
 <header><h1><a href="#cards" id="home">字幕なしの韓国語</a></h1><a href="#guide">使い方</a></header>
 <style>#news{display:flex;gap:10px;align-items:flex-start;max-width:680px;margin:8px auto 0;padding:10px 14px;background:var(--soft);border-left:4px solid var(--a);border-radius:8px}#news p{margin:0;flex:1}#news button{flex:none;min-height:40px;padding:4px 12px;font-size:14px}
 @media(max-width:712px){#news{margin-inline:16px}}</style>
-<div id="news" role="status" hidden><p><b id="nd"></b> 制作者より、新しい内容を追加しました。<br><small id="nt"></small></p><button id="nx">閉じる</button></div>
+<div id="news" role="status" hidden><p><b id="nd"></b> <span class="by">制作者より、</span>新しい内容を追加しました。<br><small id="nt"></small></p><button id="nm" aria-expanded="false" aria-controls="nt">読む</button><button id="nx">閉じる</button></div>
 <nav aria-label="画面"><a href="#cards">カード</a><a href="#quiz">クイズ</a><a href="#talk">会話</a><a href="#words">言葉</a><a href="#sound">発音</a><a href="#log">記録</a></nav>
 <main>
 <style>
@@ -102,7 +102,7 @@ nav a[aria-current]{color:var(--a);border-color:var(--a)}
 </style>
 <section id="talk" hidden>
 <div id="scenes"></div>
-<div id="play" hidden><button id="back" style="margin-bottom:14px">場面を選ぶ</button><h2 id="pt"></h2><p id="pd"></p><div id="msgs"></div><div id="po"></div><div class="why" id="pw" role="status"></div><button class="fill wide" id="pn" hidden></button></div>
+<div id="play" hidden><div><button id="back" style="margin-bottom:14px">場面を選ぶ</button><h2 id="pt"></h2><p id="pd"></p><div id="msgs"></div></div><div id="pr"><div id="po"></div><div class="why" id="pw" role="status"></div><button class="fill wide" id="pn" hidden></button></div></div>
 </section>
 
 <style>
@@ -166,6 +166,27 @@ nav a[aria-current]{color:var(--a);border-color:var(--a)}
 <fieldset><small>音声の速さ</small><label><input type="radio" name="rate" id="r1" value="1">ゆっくり</label><label><input type="radio" name="rate" id="r2" value="1.25">ふつう</label></fieldset>
 <p style="margin:10px 0 40px"><small>記録はこの端末のブラウザーにだけ保存されます。音声はAI（Supertonic、© 2025 Supertone Inc.）で作りました。</small></p>
 </main>
+<style>
+/* 画面の大きさと向き: 操作ボタンはいつも画面の下に残す */
+#nm{display:none}
+#cbtn,#qn,#pn{position:sticky;bottom:0;z-index:1}#cbtn{background:var(--bg);padding:8px 0}#qn,#pn{bottom:8px;box-shadow:0 8px var(--bg),0 -8px var(--bg)}
+/* スマホ: お知らせは「読む」を押すまで一言だけ */
+@media (max-width:520px),(max-height:520px){#news{align-items:center;padding:6px 10px;font-size:14px;line-height:1.45;gap:6px}#news button{padding:4px 10px}#news.open{flex-wrap:wrap}#news.open p{flex:1 0 100%}#nm{display:block}#news:not(.open) :is(#nt,.by,br){display:none}}
+/* 縦に短い画面: 絵を低くする */
+@media (orientation:portrait) and (max-height:620px){.frame{max-height:32vh}#ans{min-height:60px}}
+/* スマホの横向き: 見出しとメニューを一段に、絵と操作を左右に並べる */
+@media (orientation:landscape) and (max-height:520px) and (min-width:540px){
+body{display:grid;grid-template-columns:auto minmax(0,1fr);max-width:1000px;margin:auto}
+header,nav,main{max-width:none;margin:0}header{padding-top:0;padding-right:0}h1{font-size:16px}header a{font-size:14px;white-space:nowrap}nav a{padding:9px 2px}
+#news,main{grid-column:1/-1}#news{max-width:none;margin:6px 16px 0}main{padding-top:10px}
+#cview,#quiz,#play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:18px;align-items:start}
+#cview,#quiz{grid-template-rows:auto auto auto 1fr}#cview>*,#quiz>*{grid-column:2}
+.frame{grid-column:1!important;grid-row:1/span 4;position:sticky;top:8px;margin:0;width:100%;aspect-ratio:auto;height:calc(100vh - 68px);height:calc(100svh - 68px);max-height:none;border-radius:12px}
+.sub{font-size:clamp(20px,3.4vw,30px)}.bar{margin:0 0 6px}#ans{min-height:60px}
+#quiz>*{grid-column:1}#quiz>#qo{grid-column:2;grid-row:1/span 4}.q{margin-top:0}.why{min-height:0}
+#pr{position:sticky;top:8px}#msgs{padding-bottom:42vh}#scenes,#lo{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}
+}
+</style>
 <script src="legacy.js"></script>
 <script src="data.js?v=2"></script>
 <script src="words.js?v=2"></script>
@@ -294,7 +315,7 @@ $('home').onclick=e=>{if(['','#cards'].includes(location.hash))e.preventDefault(
 $('start').onclick=()=>location.hash='cards';
 // お知らせ: 閉じた日付を覚えておき、新しい更新のときだけまた出す
 const md=d=>{const [,m,x]=d.split('-');return `${+m}月${+x}日`},U=UPDATES[0];let seen='';try{seen=localStorage.getItem('ko-nosub-news')||''}catch{}
-$('nd').textContent=md(U.d);$('nt').textContent=U.t;$('news').hidden=seen>=U.d;$('nx').onclick=()=>{$('news').hidden=true;try{localStorage.setItem('ko-nosub-news',U.d)}catch{}};
+$('nd').textContent=md(U.d);$('nt').textContent=U.t;$('news').hidden=seen>=U.d;$('nm').onclick=()=>{const o=$('news').classList.toggle('open');$('nm').textContent=o?'たたむ':'読む';$('nm').setAttribute('aria-expanded',o)};$('nx').onclick=()=>{$('news').hidden=true;try{localStorage.setItem('ko-nosub-news',U.d)}catch{}};
 $('hist').innerHTML=UPDATES.map(u=>`<li><b>${md(u.d)}</b>：${u.t}</li>`).join('');
 const V=['cards','quiz','talk','words','sound','log','guide'];
 const show=()=>{const n=location.hash.slice(1),v=V.includes(n)?n:'cards';window.track?.('open_'+v);for(const s of V)$(s).hidden=s!==v;for(const a of document.querySelectorAll('nav a'))a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(v==='cards'&&!cur){pick();face()}want='';hush();if(v!=='log'&&v!=='guide')load(v).catch(()=>{});scrollTo(0,0)};
