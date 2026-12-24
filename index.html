@@ -166,20 +166,23 @@ nav a[aria-current]{color:var(--a);border-color:var(--a)}
 <fieldset><small>音声の速さ</small><label><input type="radio" name="rate" id="r1" value="1">ゆっくり</label><label><input type="radio" name="rate" id="r2" value="1.25">ふつう</label></fieldset>
 <p style="margin:10px 0 40px"><small>記録はこの端末のブラウザーにだけ保存されます。音声はAI（Supertonic、© 2025 Supertone Inc.）で作りました。</small></p>
 </main>
-<script src="data.js"></script>
-<script src="words.js"></script>
+<script src="legacy.js"></script>
+<script src="data.js?v=2"></script>
+<script src="words.js?v=2"></script>
 <script src="audio.js"></script>
 <script src="analytics.js"></script>
 <script>
 {
-const $=i=>document.getElementById(i),KEY='ko-nosub-v1';
+const $=i=>document.getElementById(i),KEY='ko-nosub-v2',OLD='ko-nosub-v1';
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const day=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return [d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('-')};
 const ko=t=>`<span lang="ko">${t}</span>`,hasKo=t=>/[가-힣]/.test(t);
 
 // 記録 c: カード{b 段階, d 次の復習日, f 初日}  q: クイズ[正解, 不正解, 直前が不正解か]  t: 会話の最高点
 let S={c:{},q:{},t:{},w:{}};
-try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');S={c:s.c||{},q:s.q||{},t:s.t||{},w:s.w||{}}}catch{}
+// 記録のキーは番号（c001 など）。前の形（文がキー）の記録は一度だけ番号に直し、元の記録も残しておく
+const renum=o=>{const n={};for(const k of['c','q','t','w']){n[k]={};for(const [x,v] of Object.entries(o[k]||{}))if(LEGACY[k][x])n[k][LEGACY[k][x]]=v}return n};
+try{const now=localStorage.getItem(KEY),s=now?JSON.parse(now):renum(JSON.parse(localStorage.getItem(OLD)||'{}'));S={c:s.c||{},q:s.q||{},t:s.t||{},w:s.w||{}};if(!now)localStorage.setItem(KEY,JSON.stringify(S))}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 
 // 絵: 街の明かりと洗濯物
@@ -202,7 +205,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(
 
 // カード
 const GAP=[1,3,7,14,30],NEW=8;let cur=null,open=false,free=false,extra=0,again=[],mode=false,picks=[];
-const inDeck=c=>!$('deck').value||c[5]===$('deck').value,R=c=>S.c[c[0]];
+const inDeck=c=>!$('deck').value||c[5]===$('deck').value,R=c=>S.c[c[6]];
 const due=()=>CARDS.filter(c=>inDeck(c)&&R(c)&&R(c).d<=day()&&!again.includes(c));
 const fresh=()=>{const n=Math.max(0,NEW+extra-CARDS.filter(c=>R(c)?.f===day()).length);return CARDS.filter(c=>inDeck(c)&&!R(c)).slice(0,n)};
 const queue=()=>[...due(),...fresh(),...again.filter(inDeck)];
@@ -216,7 +219,7 @@ const face=()=>{const b=$('cbtn');$('left').textContent=free?'記録から開い
  $('ans').innerHTML=`<p class="ja">${cur[1]}</p><p>${cur[2]}</p><div class="ex row" style="align-items:center"><div>${ko(cur[3])}<br>${cur[4]}</div><button class="say" style="flex:none" data-say="${cur[3]}">聞く</button></div>`;
  b.innerHTML='<button>もう一度</button><button class="fill">覚えた</button>';b.firstChild.onclick=()=>grade(0);b.lastChild.onclick=()=>grade(1)};
 const grade=ok=>{window.track?.(ok?'card_known':'card_again');const r=R(cur)||{b:-1,d:'',f:day()},was=again.includes(cur);again=again.filter(c=>c!==cur);
- if(!ok){S.c[cur[0]]={...r,b:0,d:day(1)};again.push(cur)}else if(!was&&(!r.d||r.d<=day())){const n=Math.min(r.b+1,GAP.length-1);S.c[cur[0]]={...r,b:n,d:day(GAP[n])}}
+ if(!ok){S.c[cur[6]]={...r,b:0,d:day(1)};again.push(cur)}else if(!was&&(!r.d||r.d<=day())){const n=Math.min(r.b+1,GAP.length-1);S.c[cur[6]]={...r,b:n,d:day(GAP[n])}}
  if(mode&&!free){picks.shift();if(!ok)picks.push(cur)}
  save();pick();face();log()};
 $('deck').onchange=()=>{mode=false;pick();face()};$('csay').onclick=()=>say(cur[0]);
@@ -236,7 +239,7 @@ const mark=(box,b,good)=>{for(const x of box.children){if(x.dataset.v===good)x.c
 
 // クイズ: 前回まちがえた問題を先に出す
 $('qcat').innerHTML+=Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
-let qd=[],q=null,qdone=false,qh=0,qt=0;const Q=x=>x[0]+'|'+x[2]+'|'+x[1];
+let qd=[],q=null,qdone=false,qh=0,qt=0;const Q=x=>x[6];
 const ask=()=>{if(!qd.length){const a=shuf(QUIZ.filter(x=>!$('qcat').value||x[0]===$('qcat').value)),f=x=>{const r=S.q[Q(x)];return !r?1:r[2]?0:2};qd=a.sort((x,y)=>f(x)-f(y))}
  q=qd.shift();qdone=false;$('qq').innerHTML=`<p>${q[1]}</p><p ${hasKo(q[2])?'lang="ko"':'style="font-weight:700"'}>${q[2]}</p>`;
  $('qo').innerHTML=shuf([q[3],...q[4]]).map(o=>`<button class="opt" data-v="${o}" ${hasKo(o)?'lang="ko"':''}>${o}</button>`).join('');$('qw').innerHTML='';$('qn').hidden=true;$('qs').textContent=qt?`${qt}問中 ${qh}問正解`:CATS[q[0]]};
@@ -248,7 +251,7 @@ $('qn').onclick=()=>{ask();scrollTo(0,0)};$('qcat').onchange=()=>{qd=[];ask()};
 
 // 会話
 let T=null,ti=0,th=0,tdone=false;
-const scenes=()=>{$('scenes').innerHTML=TALKS.map((t,i)=>`<button class="scene" data-i="${i}"><span>${t.t}</span><small>${S.t[t.t]!=null?S.t[t.t]+'/'+t.q.length:'まだ'}</small></button>`).join('')};
+const scenes=()=>{$('scenes').innerHTML=TALKS.map((t,i)=>`<button class="scene" data-i="${i}"><span>${t.t}</span><small>${S.t[t.id]!=null?S.t[t.id]+'/'+t.q.length:'まだ'}</small></button>`).join('')};
 const turn=()=>{const [k,j,o]=T.q[ti];tdone=false;$('msgs').insertAdjacentHTML('beforeend',`<div class="msg"><small>${T.w}</small>${ko(k)}<small class="tr" hidden>${j}</small></div>`);
  $('po').innerHTML=shuf(o).map(x=>`<button class="opt" lang="ko" data-v="${x[0]}">${x[0]}</button>`).join('');$('pw').innerHTML=`<div class="row"><button class="say" data-say="${k}">聞く</button><button class="say" id="tr">訳を見る</button></div>`;
  $('tr').onclick=()=>{$('msgs').lastElementChild.querySelector('.tr').hidden=false;$('tr').disabled=true};$('pn').hidden=true};
@@ -257,17 +260,17 @@ const leave=()=>{$('play').hidden=true;$('scenes').hidden=false;scenes()};$('bac
 $('po').onclick=e=>{const b=e.target.closest('button');if(!b||tdone)return;tdone=true;const o=T.q[ti][2],g=o[0][0],ok=b.dataset.v===g;if(ok)th++;mark($('po'),b,g);
  $('msgs').lastElementChild.querySelector('.tr').hidden=false;const last=ti===T.q.length-1;
  $('pw').innerHTML=`<h2>${ok?'自然な返事です':'もっと自然な返事があります'}</h2>`+(ok?o:[o.find(x=>x[0]===b.dataset.v),o[0]]).map(x=>`<p>${ko('<b>'+x[0]+'</b>')}<br>${x[1]}</p>`).join('')+`<button class="say" data-say="${g}">自然な返事を聞く</button>`+(last?`<p style="margin-top:12px"><b>${T.q.length}回のうち${th}回、自然に返せました。</b></p>`:'');
- if(last){window.track?.('talk_complete');S.t[T.t]=Math.max(S.t[T.t]||0,th);save();log()}$('pn').textContent=last?'ほかの場面へ':'会話を続ける';$('pn').hidden=false};
+ if(last){window.track?.('talk_complete');S.t[T.id]=Math.max(S.t[T.id]||0,th);save();log()}$('pn').textContent=last?'ほかの場面へ':'会話を続ける';$('pn').hidden=false};
 $('pn').onclick=()=>{if(ti===T.q.length-1){leave();scrollTo(0,0);return}$('msgs').insertAdjacentHTML('beforeend',`<div class="msg me">${ko(T.q[ti][2][0][0])}</div>`);ti++;turn();$('msgs').lastElementChild.scrollIntoView({block:'center'})};
 
 // 言葉: w 覚えた単語
 $('wcat').innerHTML+=Object.entries(WCATS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
-const wcount=()=>$('wn').textContent=`${WORDS.filter(x=>S.w[x[1]]).length}/${WORDS.length} 覚えた`;
+const wcount=()=>$('wn').textContent=`${WORDS.filter(x=>S.w[x[9]]).length}/${WORDS.length} 覚えた`;
 const exs=(k,j)=>`<div class="ex row" style="align-items:center"><div>${ko(k)}<br>${j}</div><button class="say" style="flex:none" data-say="${k}">聞く</button></div>`;
-const wstate=x=>S.w[x[1]]?'覚えた':'';
-const wdraw=()=>{const f=$('wcat').value,hid=$('whide').checked;$('wl').innerHTML=Object.entries(WCATS).filter(([k])=>!f||k===f).map(([k,v])=>`<h2>${v}</h2>`+WORDS.filter(x=>x[0]===k).map((x,i)=>`<details${!hid&&!i&&k===(f||'n')?' open':''} data-w="${x[1]}"><summary>${ko(x[1])}<small>${wstate(x)}</small><span class="mean"${hid?' hidden':''}>${x[2]}</span><span class="more"></span></summary><div class="wb">${hid?`<p><b>${x[2]}</b></p>`:''}<p>${x[3]}</p><p><b>違い</b><br>${x[4]}</p>${exs(x[5],x[6])}${exs(x[7],x[8])}<div class="row"><button data-say="${x[1]}">単語を聞く</button><button class="wk">${S.w[x[1]]?'覚えたを取り消す':'覚えた'}</button></div></div></details>`).join('')).join('');wcount()};
+const wstate=x=>S.w[x[9]]?'覚えた':'';
+const wdraw=()=>{const f=$('wcat').value,hid=$('whide').checked;$('wl').innerHTML=Object.entries(WCATS).filter(([k])=>!f||k===f).map(([k,v])=>`<h2>${v}</h2>`+WORDS.filter(x=>x[0]===k).map((x,i)=>`<details${!hid&&!i&&k===(f||'n')?' open':''} data-w="${x[1]}"><summary>${ko(x[1])}<small>${wstate(x)}</small><span class="mean"${hid?' hidden':''}>${x[2]}</span><span class="more"></span></summary><div class="wb">${hid?`<p><b>${x[2]}</b></p>`:''}<p>${x[3]}</p><p><b>違い</b><br>${x[4]}</p>${exs(x[5],x[6])}${exs(x[7],x[8])}<div class="row"><button data-say="${x[1]}">単語を聞く</button><button class="wk">${S.w[x[9]]?'覚えたを取り消す':'覚えた'}</button></div></div></details>`).join('')).join('');wcount()};
 $('wcat').onchange=$('whide').onchange=wdraw;
-$('wl').onclick=e=>{const b=e.target.closest('.wk');if(!b)return;const d=b.closest('details'),x=WORDS.find(y=>y[1]===d.dataset.w);if(S.w[x[1]])delete S.w[x[1]];else{S.w[x[1]]=1;window.track?.('word_known')}save();b.textContent=S.w[x[1]]?'覚えたを取り消す':'覚えた';d.querySelector('summary small').textContent=wstate(x);wcount()};
+$('wl').onclick=e=>{const b=e.target.closest('.wk');if(!b)return;const d=b.closest('details'),x=WORDS.find(y=>y[1]===d.dataset.w);if(S.w[x[9]])delete S.w[x[9]];else{S.w[x[9]]=1;window.track?.('word_known')}save();b.textContent=S.w[x[9]]?'覚えたを取り消す':'覚えた';d.querySelector('summary small').textContent=wstate(x);wcount()};
 
 // 発音
 let L=null,lw='',ldone=true,lh=0,lt=0;
@@ -281,10 +284,10 @@ $('rules').onclick=e=>{const b=e.target.closest('.pr');if(b){b.innerHTML=ko('['+
 const known=()=>CARDS.filter(c=>R(c)?.b>=2).length;
 const rowsOf=()=>{const f=$('find').value.trim();return CARDS.filter(c=>!f||c[0].includes(f)||c[1].includes(f))};
 const state=c=>{const r=R(c);return !r?'まだ':r.b>=2?'覚えた':'練習中'};
-const log=()=>{let a=0,w=0;for(const x of QUIZ){const r=S.q[Q(x)];if(r){a+=r[0];w+=r[1]}}$('n1').textContent=known();$('n2').textContent=a+w?Math.round(a/(a+w)*100)+'%':'–';$('n3').textContent=TALKS.filter(t=>S.t[t.t]===t.q.length).length;
+const log=()=>{let a=0,w=0;for(const x of QUIZ){const r=S.q[Q(x)];if(r){a+=r[0];w+=r[1]}}$('n1').textContent=known();$('n2').textContent=a+w?Math.round(a/(a+w)*100)+'%':'–';$('n3').textContent=TALKS.filter(t=>S.t[t.id]===t.q.length).length;
  $('list').innerHTML=rowsOf().map(c=>`<button data-i="${CARDS.indexOf(c)}">${ko(c[0])}<small>${state(c)}</small><small>${c[1]}</small></button>`).join('')||'<p>見つかりませんでした。</p>'};
 $('find').oninput=log;$('list').onclick=e=>{const b=e.target.closest('button');if(b){cur=CARDS[b.dataset.i];open=free=true;$('lview').hidden=true;$('cview').hidden=false;location.hash='cards';face()}};
-let arm=0;$('reset').onclick=()=>{const b=$('reset'),off=()=>{clearTimeout(arm);arm=0;b.textContent='記録を消す'};if(!arm){b.textContent='もう一度押すと全部消えます';arm=setTimeout(off,4000);return}off();S={c:{},q:{},t:{},w:{}};again=[];mode=false;picks=[];extra=qh=qt=0;qd=[];save();pick();face();ask();scenes();wdraw();log()};
+let arm=0;$('reset').onclick=()=>{const b=$('reset'),off=()=>{clearTimeout(arm);arm=0;b.textContent='記録を消す'};if(!arm){b.textContent='もう一度押すと全部消えます';arm=setTimeout(off,4000);return}off();S={c:{},q:{},t:{},w:{}};try{localStorage.removeItem(OLD)}catch{}again=[];mode=false;picks=[];extra=qh=qt=0;qd=[];save();pick();face();ask();scenes();wdraw();log()};
 
 // 題名: カードの最初の画面へ戻る
 $('home').onclick=e=>{if(['','#cards'].includes(location.hash))e.preventDefault();if(!$('lview').hidden)lshow(false);if(free){pick();face()}scrollTo(0,0)};
