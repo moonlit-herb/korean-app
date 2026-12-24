@@ -44,8 +44,13 @@ nav a[aria-current]{color:var(--a);border-color:var(--a)}
 #ans{min-height:108px}#ans .ja{font-size:21px;font-weight:700;line-height:1.45}
 .ex{background:var(--soft);border-radius:10px;padding:12px 14px;margin:0 0 14px}.ex [lang=ko]{font-weight:700}
 .say{font-weight:500;flex:none}
+.lr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:10px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+.lr input,.lall input{width:22px;height:22px;margin:0;accent-color:var(--a)}.lr [lang=ko]{font-weight:700}.lr small{display:block}
+.lall{display:flex;gap:12px;align-items:center;min-height:48px;padding-left:2px;font-weight:700}
+.lgo{position:sticky;bottom:0;padding:10px 0 12px;background:var(--bg)}.lgo button:disabled{background:var(--soft);border-color:var(--line);color:var(--dim);cursor:default}
 </style>
 <section id="cards">
+<div id="cview">
 <div class="frame">
 <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="夕暮れのソウル、屋上の部屋と街の明かり">
 <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f5a6b"/><stop offset=".75" stop-color="#f08a62"/></linearGradient><linearGradient id="riv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4a679"/><stop offset="1" stop-color="#7d7a78"/></linearGradient></defs>
@@ -68,6 +73,14 @@ nav a[aria-current]{color:var(--a);border-color:var(--a)}
 <div class="bar"><select id="deck" aria-label="カードの種類"><option value="">全部</option><option value="d">ドラマ</option><option value="l">日常会話</option></select><small id="left"></small><button class="say" id="csay">聞く</button></div>
 <div id="ans" aria-live="polite"></div>
 <div class="row" id="cbtn"></div>
+<button class="wide" id="lopen" style="margin-top:10px;font-weight:500">一覧から選ぶ</button>
+</div>
+<div id="lview" hidden>
+<div class="bar"><button id="lback">戻る</button><select id="ldeck" aria-label="一覧の絞り込み"><option value="">全部</option><option value="d">ドラマ</option><option value="l">日常会話</option><option value="まだ">まだ</option><option value="練習中">練習中</option><option value="覚えた">覚えた</option></select></div>
+<label class="lall"><input type="checkbox" id="lall"><span id="lalln"></span></label>
+<div id="lrows"></div>
+<div class="lgo"><button class="fill wide" id="lgo"></button></div>
+</div>
 </section>
 
 <style>
@@ -125,7 +138,7 @@ nav a[aria-current]{color:var(--a);border-color:var(--a)}
 <h2 style="margin-top:6px">1日5分の使い方</h2>
 <ol><li><b>カード</b>で新しいフレーズを8枚まで見ます。</li><li><b>クイズ</b>を5問くらい解きます。</li><li>時間があれば<b>会話</b>を一場面、練習します。</li></ol>
 <h2>カード</h2>
-<ul><li>韓国語を見て意味を思い出してから、「意味を見る」を押します。</li><li>「覚えた」を押すと、1日後、3日後、7日後と間をあけてまた出てきます。「もう一度」は今日のうちにもう一度出ます。</li><li>左のメニューで、ドラマだけ、日常会話だけに絞れます。</li></ul>
+<ul><li>韓国語を見て意味を思い出してから、「意味を見る」を押します。</li><li>「覚えた」を押すと、1日後、3日後、7日後と間をあけてまた出てきます。「もう一度」は今日のうちにもう一度出ます。</li><li>左のメニューで、ドラマだけ、日常会話だけに絞れます。</li><li>「一覧から選ぶ」を押すと、全部のカードから好きなものを選んで練習できます。</li></ul>
 <h2>クイズ</h2>
 <ul><li>助詞と文法、似ている言葉、敬語、ドラマの言葉から選べます。</li><li>まちがえた問題は、次に解くときに先に出てきます。</li></ul>
 <h2>会話</h2>
@@ -188,13 +201,14 @@ for(const r of document.querySelectorAll('[name=rate]')){r.checked=+r.value===ra
 document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say)});
 
 // カード
-const GAP=[1,3,7,14,30],NEW=8;let cur=null,open=false,free=false,extra=0,again=[];
+const GAP=[1,3,7,14,30],NEW=8;let cur=null,open=false,free=false,extra=0,again=[],mode=false,picks=[];
 const inDeck=c=>!$('deck').value||c[5]===$('deck').value,R=c=>S.c[c[0]];
 const due=()=>CARDS.filter(c=>inDeck(c)&&R(c)&&R(c).d<=day()&&!again.includes(c));
 const fresh=()=>{const n=Math.max(0,NEW+extra-CARDS.filter(c=>R(c)?.f===day()).length);return CARDS.filter(c=>inDeck(c)&&!R(c)).slice(0,n)};
 const queue=()=>[...due(),...fresh(),...again.filter(inDeck)];
-const pick=()=>{cur=queue()[0]||null;open=free=false};
-const face=()=>{const b=$('cbtn');$('left').textContent=free?'記録から開いたカード':cur?`今日はあと${queue().length}枚`:'';$('csay').hidden=!cur;
+const pick=()=>{cur=(mode?picks:queue())[0]||null;open=free=false};
+const face=()=>{const b=$('cbtn');$('left').textContent=free?'記録から開いたカード':mode?`選んだカード あと${picks.length}枚`:cur?`今日はあと${queue().length}枚`:'';$('csay').hidden=!cur;
+ if(!cur&&mode){$('ko').textContent='다 했어요!';$('ans').innerHTML='<p class="ja">選んだカードは終わりです。</p>';b.innerHTML='<button class="fill" id="ltoday">今日のカードへ</button>';$('ltoday').onclick=()=>{mode=false;pick();face()};return}
  if(!cur){const more=CARDS.some(c=>inDeck(c)&&!R(c));$('ko').textContent='오늘은 여기까지!';$('ans').innerHTML='<p class="ja">今日のカードは終わりです。</p><p>覚えたカードは、忘れかけたころにまた出てきます。</p>';
   b.innerHTML=(more?'<button id="more">もっと覚える</button>':'')+'<button class="fill" id="go">会話を練習する</button>';if(more)$('more').onclick=()=>{extra=CARDS.filter(c=>R(c)?.f===day()).length;pick();face()};$('go').onclick=()=>location.hash='talk';return}
  $('ko').textContent=cur[0];
@@ -203,8 +217,19 @@ const face=()=>{const b=$('cbtn');$('left').textContent=free?'記録から開い
  b.innerHTML='<button>もう一度</button><button class="fill">覚えた</button>';b.firstChild.onclick=()=>grade(0);b.lastChild.onclick=()=>grade(1)};
 const grade=ok=>{window.track?.(ok?'card_known':'card_again');const r=R(cur)||{b:-1,d:'',f:day()},was=again.includes(cur);again=again.filter(c=>c!==cur);
  if(!ok){S.c[cur[0]]={...r,b:0,d:day(1)};again.push(cur)}else if(!was&&(!r.d||r.d<=day())){const n=Math.min(r.b+1,GAP.length-1);S.c[cur[0]]={...r,b:n,d:day(GAP[n])}}
+ if(mode&&!free){picks.shift();if(!ok)picks.push(cur)}
  save();pick();face();log()};
-$('deck').onchange=()=>{pick();face()};$('csay').onclick=()=>say(cur[0]);
+$('deck').onchange=()=>{mode=false;pick();face()};$('csay').onclick=()=>say(cur[0]);
+
+// 一覧: 選んだカードだけを練習する
+const chosen=new Set(),lrowsOf=()=>{const f=$('ldeck').value;return CARDS.filter(c=>!f||c[5]===f||state(c)===f)};
+const lcount=()=>{const v=lrowsOf(),n=v.filter(c=>chosen.has(c)).length,a=$('lall');a.checked=!!v.length&&n===v.length;a.indeterminate=n>0&&n<v.length;a.disabled=!v.length;$('lalln').textContent=v.length?`${v.length}枚を全部選ぶ`:'カードがありません';$('lgo').disabled=!chosen.size;$('lgo').textContent=chosen.size?`選んだ${chosen.size}枚を練習する`:'カードを選んでください'};
+const ldraw=()=>{$('lrows').innerHTML=lrowsOf().map(c=>`<label class="lr"><input type="checkbox" data-i="${CARDS.indexOf(c)}"${chosen.has(c)?' checked':''}><span>${ko(c[0])}<small>${c[1]}</small></span><small>${state(c)}</small></label>`).join('');lcount()};
+const lshow=on=>{$('lview').hidden=!on;$('cview').hidden=on;hush();if(on){chosen.clear();ldraw();window.track?.('open_list')}scrollTo(0,0)};
+$('lopen').onclick=()=>lshow(true);$('lback').onclick=()=>lshow(false);$('ldeck').onchange=ldraw;
+$('lrows').onchange=e=>{const c=CARDS[e.target.dataset.i];if(e.target.checked)chosen.add(c);else chosen.delete(c);lcount()};
+$('lall').onchange=e=>{for(const c of lrowsOf())if(e.target.checked)chosen.add(c);else chosen.delete(c);ldraw()};
+$('lgo').onclick=()=>{picks=CARDS.filter(c=>chosen.has(c));mode=true;again=again.filter(c=>!chosen.has(c));pick();lshow(false);face()};
 
 // 選択肢の共通処理
 const mark=(box,b,good)=>{for(const x of box.children){if(x.dataset.v===good)x.classList.add('good');else if(x===b)x.classList.add('bad');x.setAttribute('aria-disabled','true')}};
@@ -258,8 +283,8 @@ const rowsOf=()=>{const f=$('find').value.trim();return CARDS.filter(c=>!f||c[0]
 const state=c=>{const r=R(c);return !r?'まだ':r.b>=2?'覚えた':'練習中'};
 const log=()=>{let a=0,w=0;for(const x of QUIZ){const r=S.q[Q(x)];if(r){a+=r[0];w+=r[1]}}$('n1').textContent=known();$('n2').textContent=a+w?Math.round(a/(a+w)*100)+'%':'–';$('n3').textContent=TALKS.filter(t=>S.t[t.t]===t.q.length).length;
  $('list').innerHTML=rowsOf().map(c=>`<button data-i="${CARDS.indexOf(c)}">${ko(c[0])}<small>${state(c)}</small><small>${c[1]}</small></button>`).join('')||'<p>見つかりませんでした。</p>'};
-$('find').oninput=log;$('list').onclick=e=>{const b=e.target.closest('button');if(b){cur=CARDS[b.dataset.i];open=free=true;location.hash='cards';face()}};
-let arm=0;$('reset').onclick=()=>{const b=$('reset'),off=()=>{clearTimeout(arm);arm=0;b.textContent='記録を消す'};if(!arm){b.textContent='もう一度押すと全部消えます';arm=setTimeout(off,4000);return}off();S={c:{},q:{},t:{},w:{}};again=[];extra=qh=qt=0;qd=[];save();pick();face();ask();scenes();wdraw();log()};
+$('find').oninput=log;$('list').onclick=e=>{const b=e.target.closest('button');if(b){cur=CARDS[b.dataset.i];open=free=true;$('lview').hidden=true;$('cview').hidden=false;location.hash='cards';face()}};
+let arm=0;$('reset').onclick=()=>{const b=$('reset'),off=()=>{clearTimeout(arm);arm=0;b.textContent='記録を消す'};if(!arm){b.textContent='もう一度押すと全部消えます';arm=setTimeout(off,4000);return}off();S={c:{},q:{},t:{},w:{}};again=[];mode=false;picks=[];extra=qh=qt=0;qd=[];save();pick();face();ask();scenes();wdraw();log()};
 
 $('start').onclick=()=>location.hash='cards';
 // お知らせ: 閉じた日付を覚えておき、新しい更新のときだけまた出す
