@@ -32,8 +32,6 @@ nav a[aria-current]{color:var(--a);border-color:var(--a)}
 <style>#news{display:flex;gap:10px;align-items:flex-start;max-width:680px;margin:8px auto 0;padding:10px 14px;background:var(--soft);border-left:4px solid var(--a);border-radius:8px}#news p{margin:0;flex:1}#news button{flex:none;min-height:40px;padding:4px 12px;font-size:14px}
 @media(max-width:712px){#news{margin-inline:16px}}</style>
 <div id="news" role="status" hidden><p><b id="nd"></b> 制作者より、新しい内容を追加しました。<br><small id="nt"></small></p><button id="nx">閉じる</button></div>
-<style>#ask{max-width:680px;margin:8px auto 0;padding:12px 14px;background:var(--soft);border-radius:8px}@media(max-width:712px){#ask{margin-inline:16px}}</style>
-<div id="ask" role="region" aria-label="利用状況の統計" hidden><p><b>利用状況の統計に協力してもらえますか？</b><br><small>アプリを良くするため、開いた画面や押したボタンの種類をGoogleアナリティクスで集め、制作者が見ます。名前や入力した文字は送りません。断っても、すべての機能を使えます。</small></p><div class="row"><button id="ano">許可しない</button><button id="ayes">許可する</button></div></div>
 <nav aria-label="画面"><a href="#cards">カード</a><a href="#quiz">クイズ</a><a href="#talk">会話</a><a href="#words">言葉</a><a href="#sound">発音</a><a href="#log">記録</a></nav>
 <main>
 <style>
@@ -141,7 +139,7 @@ nav a[aria-current]{color:var(--a);border-color:var(--a)}
 <h2>学習の記録について</h2>
 <ul><li>記録は、このスマホの、いま開いているブラウザーにだけ保存されます。ほかの人には見えません。</li><li>いつも同じブラウザーで開いてください。LINEの中で開いた場合とSafariやChromeで開いた場合では、記録が別になります。</li><li>ブラウザーのデータを消したり、機種変更をしたりすると、記録は消えます。</li><li>iPhoneのSafariでは、しばらく開かないと記録が自動で消えることがあります。</li><li>記録が消えても、カードやクイズ、音声はそのまま使えます。</li></ul>
 <h2>利用状況の統計について</h2>
-<ul><li>許可した場合だけ、開いた画面、カードの「覚えた」、クイズの正解・不正解、会話の完了、音声の再生といった操作の種類と回数を、Googleアナリティクスに送ります。Cookieを使い、おおよその地域や端末の種類も記録されます。</li><li>名前、入力した文字、どの問題を解いたかは送りません。広告にも使いません。</li><li>利用者が少ないため、制作者にはだれの記録か推測できることがあります。</li></ul>
+<ul><li>アプリを良くするため、開いた画面、カードの「覚えた」、クイズの正解・不正解、会話の完了、音声の再生といった操作の種類と回数を、Googleアナリティクスに送り、制作者が見ます。Cookieを使い、おおよその地域や端末の種類も記録されます。</li><li>名前、入力した文字、どの問題を解いたかは送りません。広告にも使いません。</li><li>利用者が少ないため、制作者にはだれの記録か推測できることがあります。</li><li>送りたくないときは、下のボタンで止められます。止めても、すべての機能を使えます。</li></ul>
 <p style="margin-top:10px" id="ststate" role="status"></p><button id="stbtn"></button>
 <h2>更新のお知らせ</h2><ul id="hist"></ul>
 <button class="fill wide" id="start" style="margin-top:20px">カードを始める</button>

@@ -1,4 +1,4 @@
-// 利用状況の統計 (GA4)。「許可する」を選んだ人の分だけ集める。
+// 利用状況の統計 (GA4)。内容は「使い方」に書いてあり、そこで止められる。
 // ほかの分析ツールに替えるときは、このファイルだけを直せばよい。
 {
 const ID='G-951NR1Y9JM',KEY='ko-nosub-stats',LIVE=location.hostname==='moonlit-herb.github.io';
@@ -20,16 +20,14 @@ const stop=()=>{
   for(const c of document.cookie.split(';')){const n=c.split('=')[0].trim();if(/^_ga/.test(n))for(const d of['',';domain='+location.hostname,';domain=.'+location.hostname])document.cookie=n+'=;max-age=0;path=/'+d}
 };
 // 送るのは操作の名前だけ。入力した文字や問題の内容は送らない。
-window.track=name=>{if(choice==='yes'&&loaded)gtag('event',name)};
+window.track=name=>{if(choice!=='no'&&loaded)gtag('event',name)};
 const draw=()=>{
-  $('ask').hidden=!!choice;
-  $('ststate').textContent=choice==='yes'?'いまは許可しています。':'いまは送っていません。';
-  $('stbtn').textContent=choice==='yes'?'統計を止める':'統計を許可する';
+  $('ststate').textContent=choice==='no'?'いまは送っていません。':'いまは送っています。';
+  $('stbtn').textContent=choice==='no'?'統計を再開する':'統計を止める';
 };
 const set=v=>{choice=v;try{localStorage.setItem(KEY,v)}catch{}
   if(v==='yes'){start();track('open_'+(location.hash.slice(1)||'cards'))}else stop();draw()};
-$('ayes').onclick=()=>set('yes');$('ano').onclick=()=>set('no');
-$('stbtn').onclick=()=>set(choice==='yes'?'no':'yes');
-if(choice==='yes')start();
+$('stbtn').onclick=()=>set(choice==='no'?'yes':'no');
+if(choice!=='no')start();
 draw();
 }
