@@ -287,7 +287,7 @@ $('find').oninput=log;$('list').onclick=e=>{const b=e.target.closest('button');i
 let arm=0;$('reset').onclick=()=>{const b=$('reset'),off=()=>{clearTimeout(arm);arm=0;b.textContent='記録を消す'};if(!arm){b.textContent='もう一度押すと全部消えます';arm=setTimeout(off,4000);return}off();S={c:{},q:{},t:{},w:{}};again=[];mode=false;picks=[];extra=qh=qt=0;qd=[];save();pick();face();ask();scenes();wdraw();log()};
 
 // 題名: カードの最初の画面へ戻る
-$('home').onclick=()=>{if(!$('lview').hidden)lshow(false);if(free){pick();face()}scrollTo(0,0)};
+$('home').onclick=e=>{if(['','#cards'].includes(location.hash))e.preventDefault();if(!$('lview').hidden)lshow(false);if(free){pick();face()}scrollTo(0,0)};
 $('start').onclick=()=>location.hash='cards';
 // お知らせ: 閉じた日付を覚えておき、新しい更新のときだけまた出す
 const md=d=>{const [,m,x]=d.split('-');return `${+m}月${+x}日`},U=UPDATES[0];let seen='';try{seen=localStorage.getItem('ko-nosub-news')||''}catch{}
