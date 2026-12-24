@@ -32,6 +32,8 @@ nav a[aria-current]{color:var(--a);border-color:var(--a)}
 <style>#news{display:flex;gap:10px;align-items:flex-start;max-width:680px;margin:8px auto 0;padding:10px 14px;background:var(--soft);border-left:4px solid var(--a);border-radius:8px}#news p{margin:0;flex:1}#news button{flex:none;min-height:40px;padding:4px 12px;font-size:14px}
 @media(max-width:712px){#news{margin-inline:16px}}</style>
 <div id="news" role="status" hidden><p><b id="nd"></b> 制作者より、新しい内容を追加しました。<br><small id="nt"></small></p><button id="nx">閉じる</button></div>
+<style>#ask{max-width:680px;margin:8px auto 0;padding:12px 14px;background:var(--soft);border-radius:8px}@media(max-width:712px){#ask{margin-inline:16px}}</style>
+<div id="ask" role="region" aria-label="利用状況の統計" hidden><p><b>利用状況の統計に協力してもらえますか？</b><br><small>アプリを良くするため、開いた画面や押したボタンの種類をGoogleアナリティクスで集め、制作者が見ます。名前や入力した文字は送りません。断っても、すべての機能を使えます。</small></p><div class="row"><button id="ano">許可しない</button><button id="ayes">許可する</button></div></div>
 <nav aria-label="画面"><a href="#cards">カード</a><a href="#quiz">クイズ</a><a href="#talk">会話</a><a href="#words">言葉</a><a href="#sound">発音</a><a href="#log">記録</a></nav>
 <main>
 <style>
@@ -138,6 +140,9 @@ nav a[aria-current]{color:var(--a);border-color:var(--a)}
 <ul><li><b>音が出ない:</b> 音量とマナーモードを確認し、ChromeかSafariで開き直してください。</li><li><b>速さを変えたい:</b> 画面の下の「音声の速さ」で選べます。</li></ul>
 <h2>学習の記録について</h2>
 <ul><li>記録は、このスマホの、いま開いているブラウザーにだけ保存されます。ほかの人には見えません。</li><li>いつも同じブラウザーで開いてください。LINEの中で開いた場合とSafariやChromeで開いた場合では、記録が別になります。</li><li>ブラウザーのデータを消したり、機種変更をしたりすると、記録は消えます。</li><li>iPhoneのSafariでは、しばらく開かないと記録が自動で消えることがあります。</li><li>記録が消えても、カードやクイズ、音声はそのまま使えます。</li></ul>
+<h2>利用状況の統計について</h2>
+<ul><li>許可した場合だけ、開いた画面、カードの「覚えた」、クイズの正解・不正解、会話の完了、音声の再生といった操作の種類と回数を、Googleアナリティクスに送ります。Cookieを使い、おおよその地域や端末の種類も記録されます。</li><li>名前、入力した文字、どの問題を解いたかは送りません。広告にも使いません。</li><li>利用者が少ないため、制作者にはだれの記録か推測できることがあります。</li></ul>
+<p style="margin-top:10px" id="ststate" role="status"></p><button id="stbtn"></button>
 <h2>更新のお知らせ</h2><ul id="hist"></ul>
 <button class="fill wide" id="start" style="margin-top:20px">カードを始める</button>
 </section>
@@ -153,6 +158,7 @@ nav a[aria-current]{color:var(--a);border-color:var(--a)}
 <script src="data.js"></script>
 <script src="words.js"></script>
 <script src="audio.js"></script>
+<script src="analytics.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),KEY='ko-nosub-v1';
@@ -177,7 +183,7 @@ const hush=()=>{au.pause();syn?.cancel()};
 // 画面ごとに一つのmp3を読み込み、文の部分だけ切り出して再生する
 const packs={},urls={},load=g=>packs[g]??=fetch('voice-'+g+'.mp3').then(r=>{if(!r.ok)throw r;return r.arrayBuffer()}).catch(e=>{delete packs[g];throw e});
 let want='';
-const say=async t=>{hush();want=t;const m=AUDIO[t];if(!m)return tts(t);
+const say=async t=>{window.track?.('audio_play');hush();want=t;const m=AUDIO[t];if(!m)return tts(t);
  try{if(!urls[t]){const b=await load(m[0]);urls[t]=URL.createObjectURL(new Blob([b.slice(m[1],m[1]+m[2])],{type:'audio/mpeg'}))}
   if(want!==t)return;au.src=urls[t];au.defaultPlaybackRate=au.playbackRate=rate;await au.play()}catch(e){if(want===t&&e?.name!=='AbortError')tts(t)}};
 for(const r of document.querySelectorAll('[name=rate]')){r.checked=+r.value===rate;r.onchange=()=>{rate=+r.value;try{localStorage.setItem('ko-nosub-rate',rate)}catch{}}}
@@ -197,7 +203,7 @@ const face=()=>{const b=$('cbtn');$('left').textContent=free?'記録から開い
  if(!open){$('ans').innerHTML='<p>どんな場面の、どんな意味でしょう？</p>';b.innerHTML='<button class="fill">意味を見る</button>';b.firstChild.onclick=()=>{open=true;face();b.lastChild.focus({preventScroll:true})};return}
  $('ans').innerHTML=`<p class="ja">${cur[1]}</p><p>${cur[2]}</p><div class="ex row" style="align-items:center"><div>${ko(cur[3])}<br>${cur[4]}</div><button class="say" style="flex:none" data-say="${cur[3]}">聞く</button></div>`;
  b.innerHTML='<button>もう一度</button><button class="fill">覚えた</button>';b.firstChild.onclick=()=>grade(0);b.lastChild.onclick=()=>grade(1)};
-const grade=ok=>{const r=R(cur)||{b:-1,d:'',f:day()},was=again.includes(cur);again=again.filter(c=>c!==cur);
+const grade=ok=>{window.track?.(ok?'card_known':'card_again');const r=R(cur)||{b:-1,d:'',f:day()},was=again.includes(cur);again=again.filter(c=>c!==cur);
  if(!ok){S.c[cur[0]]={...r,b:0,d:day(1)};again.push(cur)}else if(!was&&(!r.d||r.d<=day())){const n=Math.min(r.b+1,GAP.length-1);S.c[cur[0]]={...r,b:n,d:day(GAP[n])}}
  save();pick();face();log()};
 $('deck').onchange=()=>{pick();face()};$('csay').onclick=()=>say(cur[0]);
@@ -211,7 +217,7 @@ let qd=[],q=null,qdone=false,qh=0,qt=0;const Q=x=>x[0]+'|'+x[2]+'|'+x[1];
 const ask=()=>{if(!qd.length){const a=shuf(QUIZ.filter(x=>!$('qcat').value||x[0]===$('qcat').value)),f=x=>{const r=S.q[Q(x)];return !r?1:r[2]?0:2};qd=a.sort((x,y)=>f(x)-f(y))}
  q=qd.shift();qdone=false;$('qq').innerHTML=`<p>${q[1]}</p><p ${hasKo(q[2])?'lang="ko"':'style="font-weight:700"'}>${q[2]}</p>`;
  $('qo').innerHTML=shuf([q[3],...q[4]]).map(o=>`<button class="opt" data-v="${o}" ${hasKo(o)?'lang="ko"':''}>${o}</button>`).join('');$('qw').innerHTML='';$('qn').hidden=true;$('qs').textContent=qt?`${qt}問中 ${qh}問正解`:CATS[q[0]]};
-$('qo').onclick=e=>{const b=e.target.closest('button');if(!b||qdone)return;qdone=true;const ok=b.dataset.v===q[3],r=S.q[Q(q)]||[0,0,0];qt++;if(ok)qh++;
+$('qo').onclick=e=>{const b=e.target.closest('button');if(!b||qdone)return;qdone=true;const ok=b.dataset.v===q[3],r=S.q[Q(q)]||[0,0,0];window.track?.(ok?'quiz_correct':'quiz_wrong');qt++;if(ok)qh++;
  S.q[Q(q)]=[r[0]+ok,r[1]+!ok,ok?0:1];save();mark($('qo'),b,q[3]);
  const full=hasKo(q[2])?q[2].replace('(　)',q[3]):q[3];
  $('qw').innerHTML=`<h2>${ok?'正解です':'正解は '+(hasKo(q[3])?ko(q[3]):q[3])}</h2><p>${q[5]}</p><button class="say" data-say="${full}">正しい文を聞く</button>`;$('qs').textContent=`${qt}問中 ${qh}問正解`;$('qn').hidden=false;log()};
@@ -228,7 +234,7 @@ const leave=()=>{$('play').hidden=true;$('scenes').hidden=false;scenes()};$('bac
 $('po').onclick=e=>{const b=e.target.closest('button');if(!b||tdone)return;tdone=true;const o=T.q[ti][2],g=o[0][0],ok=b.dataset.v===g;if(ok)th++;mark($('po'),b,g);
  $('msgs').lastElementChild.querySelector('.tr').hidden=false;const last=ti===T.q.length-1;
  $('pw').innerHTML=`<h2>${ok?'自然な返事です':'もっと自然な返事があります'}</h2>`+(ok?o:[o.find(x=>x[0]===b.dataset.v),o[0]]).map(x=>`<p>${ko('<b>'+x[0]+'</b>')}<br>${x[1]}</p>`).join('')+`<button class="say" data-say="${g}">自然な返事を聞く</button>`+(last?`<p style="margin-top:12px"><b>${T.q.length}回のうち${th}回、自然に返せました。</b></p>`:'');
- if(last){S.t[T.t]=Math.max(S.t[T.t]||0,th);save();log()}$('pn').textContent=last?'ほかの場面へ':'会話を続ける';$('pn').hidden=false};
+ if(last){window.track?.('talk_complete');S.t[T.t]=Math.max(S.t[T.t]||0,th);save();log()}$('pn').textContent=last?'ほかの場面へ':'会話を続ける';$('pn').hidden=false};
 $('pn').onclick=()=>{if(ti===T.q.length-1){leave();scrollTo(0,0);return}$('msgs').insertAdjacentHTML('beforeend',`<div class="msg me">${ko(T.q[ti][2][0][0])}</div>`);ti++;turn();$('msgs').lastElementChild.scrollIntoView({block:'center'})};
 
 // 言葉: w 覚えた単語
@@ -238,7 +244,7 @@ const exs=(k,j)=>`<div class="ex row" style="align-items:center"><div>${ko(k)}<b
 const wstate=x=>S.w[x[1]]?'覚えた':'';
 const wdraw=()=>{const f=$('wcat').value,hid=$('whide').checked;$('wl').innerHTML=Object.entries(WCATS).filter(([k])=>!f||k===f).map(([k,v])=>`<h2>${v}</h2>`+WORDS.filter(x=>x[0]===k).map((x,i)=>`<details${!hid&&!i&&k===(f||'n')?' open':''} data-w="${x[1]}"><summary>${ko(x[1])}<small>${wstate(x)}</small><span class="mean"${hid?' hidden':''}>${x[2]}</span><span class="more"></span></summary><div class="wb">${hid?`<p><b>${x[2]}</b></p>`:''}<p>${x[3]}</p><p><b>違い</b><br>${x[4]}</p>${exs(x[5],x[6])}${exs(x[7],x[8])}<div class="row"><button data-say="${x[1]}">単語を聞く</button><button class="wk">${S.w[x[1]]?'覚えたを取り消す':'覚えた'}</button></div></div></details>`).join('')).join('');wcount()};
 $('wcat').onchange=$('whide').onchange=wdraw;
-$('wl').onclick=e=>{const b=e.target.closest('.wk');if(!b)return;const d=b.closest('details'),x=WORDS.find(y=>y[1]===d.dataset.w);if(S.w[x[1]])delete S.w[x[1]];else S.w[x[1]]=1;save();b.textContent=S.w[x[1]]?'覚えたを取り消す':'覚えた';d.querySelector('summary small').textContent=wstate(x);wcount()};
+$('wl').onclick=e=>{const b=e.target.closest('.wk');if(!b)return;const d=b.closest('details'),x=WORDS.find(y=>y[1]===d.dataset.w);if(S.w[x[1]])delete S.w[x[1]];else{S.w[x[1]]=1;window.track?.('word_known')}save();b.textContent=S.w[x[1]]?'覚えたを取り消す':'覚えた';d.querySelector('summary small').textContent=wstate(x);wcount()};
 
 // 発音
 let L=null,lw='',ldone=true,lh=0,lt=0;
@@ -263,7 +269,7 @@ const md=d=>{const [,m,x]=d.split('-');return `${+m}月${+x}日`},U=UPDATES[0];l
 $('nd').textContent=md(U.d);$('nt').textContent=U.t;$('news').hidden=seen>=U.d;$('nx').onclick=()=>{$('news').hidden=true;try{localStorage.setItem('ko-nosub-news',U.d)}catch{}};
 $('hist').innerHTML=UPDATES.map(u=>`<li><b>${md(u.d)}</b>：${u.t}</li>`).join('');
 const V=['cards','quiz','talk','words','sound','log','guide'];
-const show=()=>{const n=location.hash.slice(1),v=V.includes(n)?n:'cards';for(const s of V)$(s).hidden=s!==v;for(const a of document.querySelectorAll('nav a'))a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(v==='cards'&&!cur){pick();face()}want='';hush();if(v!=='log'&&v!=='guide')load(v).catch(()=>{});scrollTo(0,0)};
+const show=()=>{const n=location.hash.slice(1),v=V.includes(n)?n:'cards';window.track?.('open_'+v);for(const s of V)$(s).hidden=s!==v;for(const a of document.querySelectorAll('nav a'))a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(v==='cards'&&!cur){pick();face()}want='';hush();if(v!=='log'&&v!=='guide')load(v).catch(()=>{});scrollTo(0,0)};
 addEventListener('hashchange',show);pick();face();ask();scenes();wdraw();lset();log();show();
 }
 </script>
