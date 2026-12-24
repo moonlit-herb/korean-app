@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>字幕なしの韓国語</title>
+<meta name="claude:search" content="日本語を話す中級者のための韓国語学習アプリです。ドラマと日常会話のフレーズをカードで覚え、助詞・似ている言葉・敬語・ドラマの言葉のクイズを解き、場面に合う返事を選び、訳しにくい単語を使い方と一緒に調べ、発音の変化と聞き分けを練習します。使い方の説明もあります。夕暮れのソウルの屋上を描いた絵に、字幕のように韓国語が出ます。韓国語フラッシュカード、한국어 학습 앱。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;700&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10201f);--ink:light-dark(#17302f,#e6efec);--dim:light-dark(#536a68,#9fb4b0);--line:light-dark(#d3dedb,#2f4643);--soft:light-dark(#e9f2ef,#1a302e);--a:light-dark(#bf3f1d,#ff9b78);--on:light-dark(#fff,#2a0f06);--ok:light-dark(#17705a,#7bd3b6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 'IBM Plex Sans JP','IBM Plex Sans KR',system-ui,sans-serif;overflow-wrap:anywhere;overflow-x:clip}
+[lang=ko]{font-family:'IBM Plex Sans KR',system-ui,sans-serif;word-break:keep-all}
+header,nav,main{max-width:680px;margin:auto;padding-inline:16px}
+button,select{font:inherit;color:inherit;min-height:48px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 14px}
+button{font-weight:700;cursor:pointer}button.fill{background:var(--a);border-color:var(--a);color:var(--on)}
+:focus-visible{outline:3px solid #2f7de1;outline-offset:2px}
+h1{font-size:21px;line-height:1.3;margin:0}h2{font-size:20px;line-height:1.4;margin:0 0 6px}p{margin:0 0 10px}small{font-size:13px;color:var(--dim)}
+.row{display:flex;gap:10px}.row>*{flex:1}.wide{width:100%}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding-top:10px;display:flex;justify-content:space-between;align-items:center;gap:12px}header a{color:var(--a);font-weight:700;padding:10px 0}
+nav{display:flex;margin-block:8px 14px}
+nav a{flex:1 1 auto;text-align:center;white-space:nowrap;padding:11px 2px;font-weight:700;font-size:15px;color:var(--dim);text-decoration:none;border-bottom:3px solid var(--line)}
+nav a[aria-current]{color:var(--a);border-color:var(--a)}
+</style>
+<header><h1>字幕なしの韓国語</h1><a href="#guide">使い方</a></header>
+<style>#news{display:flex;gap:10px;align-items:flex-start;max-width:680px;margin:8px auto 0;padding:10px 14px;background:var(--soft);border-left:4px solid var(--a);border-radius:8px}#news p{margin:0;flex:1}#news button{flex:none;min-height:40px;padding:4px 12px;font-size:14px}
+@media(max-width:712px){#news{margin-inline:16px}}</style>
+<div id="news" role="status" hidden><p><b id="nd"></b> 制作者より、新しい内容を追加しました。<br><small id="nt"></small></p><button id="nx">閉じる</button></div>
+<nav aria-label="画面"><a href="#cards">カード</a><a href="#quiz">クイズ</a><a href="#talk">会話</a><a href="#words">言葉</a><a href="#sound">発音</a><a href="#log">記録</a></nav>
+<main>
+<style>
+.frame{position:relative;margin-inline:-16px;aspect-ratio:16/10;max-height:46vh;width:calc(100% + 32px);overflow:hidden;background:#0c1c22}
+@media(min-width:680px){.frame{margin-inline:0;width:100%;border-radius:12px}}
+.frame svg{position:absolute;inset:0;width:100%;height:100%}
+.sub{position:absolute;inset:auto 0 0;padding:34px 18px 18px;text-align:center;color:#fff;background:linear-gradient(transparent,#06141acc 45%);font-size:clamp(23px,6.6vw,34px);line-height:1.3;font-weight:700}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0;min-height:48px}
+.bar select{flex:0 1 auto}
+#ans{min-height:108px}#ans .ja{font-size:21px;font-weight:700;line-height:1.45}
+.ex{background:var(--soft);border-radius:10px;padding:12px 14px;margin:0 0 14px}.ex [lang=ko]{font-weight:700}
+.say{font-weight:500;flex:none}
+</style>
+<section id="cards">
+<div class="frame">
+<svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="夕暮れのソウル、屋上の部屋と街の明かり">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f5a6b"/><stop offset=".75" stop-color="#f08a62"/></linearGradient><linearGradient id="riv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4a679"/><stop offset="1" stop-color="#7d7a78"/></linearGradient></defs>
+<rect width="640" height="400" fill="url(#sky)"/><circle cx="214" cy="172" r="27" fill="#ffe2b0"/>
+<path d="M0 214Q90 168 170 196T330 160Q400 128 470 178T640 176V290H0Z" fill="#a9625a"/>
+<path d="M394 148h5l1-44h2l1 44h5l-2 14h-10Z" fill="#5f3f48"/><path d="M393 128h17l-3 9h-11Z" fill="#5f3f48"/>
+<g id="town"></g>
+<path d="M0 292H640V400H0Z" fill="#2f7d62"/><path d="M0 284H640V298H0Z" fill="#cfd5cb"/><path d="M0 298H640V304H0Z" fill="#1f5c49"/>
+<path d="M418 178H640V330H418Z" fill="#c9563a"/><path d="M418 178H452V330H418Z" fill="#9c3d2a"/><path d="M402 164H640V180H402Z" fill="#ece5d6"/>
+<path d="M478 208H548V270H478Z" fill="#ffd98a"/><path d="M510 208h5v62h-5ZM478 236h70v4h-70Z" fill="#7d3222"/>
+<path d="M576 206H624V330H576Z" fill="#24474a"/><circle cx="586" cy="272" r="3" fill="#ffd98a"/>
+<path d="M556 108h62v56h-62Z" fill="#2f86b8"/><path d="M556 108h18v56h-18Z" fill="#206288"/><ellipse cx="587" cy="108" rx="31" ry="8" fill="#63b1d8"/>
+<path d="M60 150V300M418 190" stroke="#24383c" stroke-width="5"/><path d="M60 158Q240 226 418 186" stroke="#24383c" stroke-width="2" fill="none"/>
+<g id="wash"></g>
+<path d="M196 318H362L384 338H174Z" fill="#b98049"/><path d="M174 338H384V346H174Z" fill="#7f5229"/><path d="M186 346h9v26h-9ZM362 346h9v26h-9Z" fill="#5e3b1d"/>
+<ellipse cx="262" cy="324" rx="17" ry="5" fill="#f3e9d2"/><path d="M252 306h20l-3 17h-14Z" fill="#d8b04a"/><path d="M302 302h10v22h-10ZM305 294h4v8h-4Z" fill="#3c9a5f"/>
+</svg>
+<div class="sub" lang="ko" id="ko"></div>
+</div>
+<div class="bar"><select id="deck" aria-label="カードの種類"><option value="">全部</option><option value="d">ドラマ</option><option value="l">日常会話</option></select><small id="left"></small><button class="say" id="csay">聞く</button></div>
+<div id="ans" aria-live="polite"></div>
+<div class="row" id="cbtn"></div>
+</section>
+
+<style>
+.q{background:var(--soft);border-radius:12px;padding:16px;margin:6px 0 14px}.q p{margin:0}.q [lang=ko]{font-size:23px;font-weight:700;line-height:1.45}
+.opt{display:block;width:100%;text-align:left;margin-bottom:8px;font-weight:500}
+.opt.good{border:3px solid var(--ok);font-weight:700}.opt.bad{border:3px solid var(--a)}
+.opt small{display:block}.why{margin:12px 0;min-height:60px}
+</style>
+<section id="quiz" hidden>
+<div class="bar"><select id="qcat" aria-label="クイズの分野"><option value="">全分野</option></select><small id="qs"></small></div>
+<div class="q" id="qq"></div><div id="qo"></div><div class="why" id="qw" role="status"></div>
+<button class="fill wide" id="qn" hidden>次の問題</button>
+</section>
+
+<style>
+.scene{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;border-width:0 0 1px;border-radius:0;padding:14px 2px}
+.msg{max-width:86%;padding:10px 14px;border-radius:4px 16px 16px;background:var(--soft);margin-bottom:10px}.msg.me{margin-left:auto;border-radius:16px 4px 16px 16px;background:var(--a);color:var(--on)}
+.msg [lang=ko]{font-weight:700;font-size:18px}.msg small{display:block;color:inherit}
+</style>
+<section id="talk" hidden>
+<div id="scenes"></div>
+<div id="play" hidden><button id="back" style="margin-bottom:14px">場面を選ぶ</button><h2 id="pt"></h2><p id="pd"></p><div id="msgs"></div><div id="po"></div><div class="why" id="pw" role="status"></div><button class="fill wide" id="pn" hidden></button></div>
+</section>
+
+<style>
+#rules h2{margin-top:26px}.snd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.snd [lang=ko]{font-size:19px;font-weight:700}.snd .pr{font-weight:500;text-align:left;min-height:44px;padding:4px 12px}.snd .pr.on{color:var(--a);font-weight:700}.snd small{display:block}
+</style>
+<style>
+#wl details{border-bottom:1px solid var(--line)}#wl summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding:12px 2px;min-height:48px;cursor:pointer;list-style:none}#wl summary::-webkit-details-marker{display:none}
+#wl summary [lang=ko]{font-size:20px;font-weight:700}#wl summary>.mean{grid-column:1/-1;color:var(--dim)}#wl h2{margin-top:24px}
+#wl .more{grid-column:1/-1;color:var(--a);font-weight:700;font-size:14px}#wl .more::after{content:'例文と使い方を見る ▼'}#wl details[open] .more::after{content:'閉じる ▲'}
+.wb{padding:0 2px 16px}.wb .row{margin-bottom:10px}
+</style>
+<section id="words" hidden>
+<p>辞書だけではわかりにくい言葉を集めました。単語を押すと、使う場面、似た言葉との違い、例文と音声が開きます。</p>
+<div class="bar"><select id="wcat" aria-label="言葉の分類"><option value="">全部</option></select><small id="wn"></small></div>
+<label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" id="whide" style="width:20px;height:20px;accent-color:var(--a)">意味を隠して練習する</label>
+<div id="wl"></div>
+</section>
+<section id="sound" hidden>
+<h2>聞き分け</h2><p>聞こえた単語を選んでください。</p>
+<div class="bar"><button class="fill" id="lplay" style="flex:1">音を聞く</button><small id="ls"></small></div>
+<div id="lo"></div><div class="why" id="lw" role="status"></div>
+<div id="rules"></div>
+</section>
+
+<style>
+.big{font-size:40px;font-weight:700;line-height:1.1}
+#find{font:inherit;color:inherit;width:100%;min-height:48px;padding:8px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);margin:20px 0 6px}
+#list button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;width:100%;text-align:left;border-width:0 0 1px;border-radius:0;padding:11px 2px;font-weight:500}#list [lang=ko]{font-weight:700}#list small:last-child{grid-column:1/-1}
+</style>
+<style>#guide h2{margin-top:24px}#guide ol,#guide ul{margin:0;padding-left:22px}#guide li{margin-bottom:6px}</style>
+<section id="guide" hidden>
+<h2 style="margin-top:6px">1日5分の使い方</h2>
+<ol><li><b>カード</b>で新しいフレーズを8枚まで見ます。</li><li><b>クイズ</b>を5問くらい解きます。</li><li>時間があれば<b>会話</b>を一場面、練習します。</li></ol>
+<h2>カード</h2>
+<ul><li>韓国語を見て意味を思い出してから、「意味を見る」を押します。</li><li>「覚えた」を押すと、1日後、3日後、7日後と間をあけてまた出てきます。「もう一度」は今日のうちにもう一度出ます。</li><li>左のメニューで、ドラマだけ、日常会話だけに絞れます。</li></ul>
+<h2>クイズ</h2>
+<ul><li>助詞と文法、似ている言葉、敬語、ドラマの言葉から選べます。</li><li>まちがえた問題は、次に解くときに先に出てきます。</li></ul>
+<h2>会話</h2>
+<ul><li>場面に合う返事を選びます。ほかの返事がなぜ不自然なのかも読めます。</li><li>先に「聞く」で耳だけで挑戦してみてください。難しければ「訳を見る」を押します。</li></ul>
+<h2>言葉</h2>
+<ul><li>訳しにくい言葉や呼び方、最近の言葉を、使う場面と一緒に読めます。</li><li>「意味を隠して練習する」にすると、意味を思い出してから開けます。覚えた言葉には印を付けられます。</li></ul>
+<h2>発音</h2>
+<ul><li>聞き分けは、聞こえた単語を選ぶ練習です。答えた後に単語を押すと、聞き比べができます。</li><li>その下の一覧では、つづりと実際の音の違いを確かめられます。</li></ul>
+<h2>困ったとき</h2>
+<ul><li><b>音が出ない:</b> 音量とマナーモードを確認し、ChromeかSafariで開き直してください。</li><li><b>速さを変えたい:</b> 画面の下の「音声の速さ」で選べます。</li></ul>
+<h2>学習の記録について</h2>
+<ul><li>記録は、このスマホの、いま開いているブラウザーにだけ保存されます。ほかの人には見えません。</li><li>いつも同じブラウザーで開いてください。LINEの中で開いた場合とSafariやChromeで開いた場合では、記録が別になります。</li><li>ブラウザーのデータを消したり、機種変更をしたりすると、記録は消えます。</li><li>iPhoneのSafariでは、しばらく開かないと記録が自動で消えることがあります。</li><li>記録が消えても、カードやクイズ、音声はそのまま使えます。</li></ul>
+<h2>更新のお知らせ</h2><ul id="hist"></ul>
+<button class="fill wide" id="start" style="margin-top:20px">カードを始める</button>
+</section>
+<section id="log" hidden>
+<div class="row"><div><div class="big" id="n1"></div>覚えたフレーズ</div><div><div class="big" id="n2"></div>クイズ正解率</div><div><div class="big" id="n3"></div>できた会話</div></div>
+<input id="find" type="search" placeholder="フレーズを探す" aria-label="フレーズを探す"><div id="list"></div>
+<button id="reset" style="margin:22px 0 0">記録を消す</button>
+</section>
+<style>fieldset{border:0;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}fieldset label{display:flex;gap:8px;align-items:center;min-height:44px}fieldset input{width:20px;height:20px;accent-color:var(--a)}</style>
+<fieldset><small>音声の速さ</small><label><input type="radio" name="rate" id="r1" value="1">ゆっくり</label><label><input type="radio" name="rate" id="r2" value="1.25">ふつう</label></fieldset>
+<p style="margin:10px 0 40px"><small>記録はこの端末のブラウザーにだけ保存されます。音声はAI（Supertonic、© 2025 Supertone Inc.）で作りました。</small></p>
+</main>
+<script src="data.js"></script>
+<script src="words.js"></script>
+<script src="audio.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='ko-nosub-v1';
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const day=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return [d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('-')};
+const ko=t=>`<span lang="ko">${t}</span>`,hasKo=t=>/[가-힣]/.test(t);
+
+// 記録 c: カード{b 段階, d 次の復習日, f 初日}  q: クイズ[正解, 不正解, 直前が不正解か]  t: 会話の最高点
+let S={c:{},q:{},t:{},w:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');S={c:s.c||{},q:s.q||{},t:s.t||{},w:s.w||{}}}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+
+// 絵: 街の明かりと洗濯物
+let h='';for(let i=0;i<15;i++){const x=i*44-8,y=212+(i*37%5)*9;h+=`<path d="M${x} ${y}h40v90h-40Z" fill="${['#34525a','#2b464e','#456069'][i%3]}"/>`;for(let k=0;k<6;k++)if((i*7+k*5)%3)h+=`<path d="M${x+7+k%2*15} ${y+10+(k>>1)*20}h8v9h-8Z" fill="#ffd98a"/>`}$('town').innerHTML=h;
+$('wash').innerHTML=[[120,178,'#f7f3ea'],[186,191,'#e8b23e'],[258,197,'#f7f3ea'],[330,197,'#4f9fb0']].map(([x,y,c])=>`<path d="M${x} ${y}h40l10 14-9 6-5-6v40h-32v-40l-5 6-9-6Z" fill="${c}"/>`).join('');
+
+// 音声: 同梱のmp3を再生し、なければ端末の読み上げを使う
+const au=new Audio(),syn=window.speechSynthesis;let rate=1;
+try{rate=+localStorage.getItem('ko-nosub-rate')||1}catch{}
+const tts=t=>{if(!syn)return;syn.cancel();const u=new SpeechSynthesisUtterance(t.replace(/―/g,', '));u.lang='ko-KR';u.rate=.8*rate;syn.speak(u)};
+const hush=()=>{au.pause();syn?.cancel()};
+// 画面ごとに一つのmp3を読み込み、文の部分だけ切り出して再生する
+const packs={},urls={},load=g=>packs[g]??=fetch('voice-'+g+'.mp3').then(r=>{if(!r.ok)throw r;return r.arrayBuffer()}).catch(e=>{delete packs[g];throw e});
+let want='';
+const say=async t=>{hush();want=t;const m=AUDIO[t];if(!m)return tts(t);
+ try{if(!urls[t]){const b=await load(m[0]);urls[t]=URL.createObjectURL(new Blob([b.slice(m[1],m[1]+m[2])],{type:'audio/mpeg'}))}
+  if(want!==t)return;au.src=urls[t];au.defaultPlaybackRate=au.playbackRate=rate;await au.play()}catch(e){if(want===t&&e?.name!=='AbortError')tts(t)}};
+for(const r of document.querySelectorAll('[name=rate]')){r.checked=+r.value===rate;r.onchange=()=>{rate=+r.value;try{localStorage.setItem('ko-nosub-rate',rate)}catch{}}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say)});
+
+// カード
+const GAP=[1,3,7,14,30],NEW=8;let cur=null,open=false,free=false,extra=0,again=[];
+const inDeck=c=>!$('deck').value||c[5]===$('deck').value,R=c=>S.c[c[0]];
+const due=()=>CARDS.filter(c=>inDeck(c)&&R(c)&&R(c).d<=day()&&!again.includes(c));
+const fresh=()=>{const n=Math.max(0,NEW+extra-CARDS.filter(c=>R(c)?.f===day()).length);return CARDS.filter(c=>inDeck(c)&&!R(c)).slice(0,n)};
+const queue=()=>[...due(),...fresh(),...again.filter(inDeck)];
+const pick=()=>{cur=queue()[0]||null;open=free=false};
+const face=()=>{const b=$('cbtn');$('left').textContent=free?'記録から開いたカード':cur?`今日はあと${queue().length}枚`:'';$('csay').hidden=!cur;
+ if(!cur){const more=CARDS.some(c=>inDeck(c)&&!R(c));$('ko').textContent='오늘은 여기까지!';$('ans').innerHTML='<p class="ja">今日のカードは終わりです。</p><p>覚えたカードは、忘れかけたころにまた出てきます。</p>';
+  b.innerHTML=(more?'<button id="more">もっと覚える</button>':'')+'<button class="fill" id="go">会話を練習する</button>';if(more)$('more').onclick=()=>{extra=CARDS.filter(c=>R(c)?.f===day()).length;pick();face()};$('go').onclick=()=>location.hash='talk';return}
+ $('ko').textContent=cur[0];
+ if(!open){$('ans').innerHTML='<p>どんな場面の、どんな意味でしょう？</p>';b.innerHTML='<button class="fill">意味を見る</button>';b.firstChild.onclick=()=>{open=true;face();b.lastChild.focus({preventScroll:true})};return}
+ $('ans').innerHTML=`<p class="ja">${cur[1]}</p><p>${cur[2]}</p><div class="ex row" style="align-items:center"><div>${ko(cur[3])}<br>${cur[4]}</div><button class="say" style="flex:none" data-say="${cur[3]}">聞く</button></div>`;
+ b.innerHTML='<button>もう一度</button><button class="fill">覚えた</button>';b.firstChild.onclick=()=>grade(0);b.lastChild.onclick=()=>grade(1)};
+const grade=ok=>{const r=R(cur)||{b:-1,d:'',f:day()},was=again.includes(cur);again=again.filter(c=>c!==cur);
+ if(!ok){S.c[cur[0]]={...r,b:0,d:day(1)};again.push(cur)}else if(!was&&(!r.d||r.d<=day())){const n=Math.min(r.b+1,GAP.length-1);S.c[cur[0]]={...r,b:n,d:day(GAP[n])}}
+ save();pick();face();log()};
+$('deck').onchange=()=>{pick();face()};$('csay').onclick=()=>say(cur[0]);
+
+// 選択肢の共通処理
+const mark=(box,b,good)=>{for(const x of box.children){if(x.dataset.v===good)x.classList.add('good');else if(x===b)x.classList.add('bad');x.setAttribute('aria-disabled','true')}};
+
+// クイズ: 前回まちがえた問題を先に出す
+$('qcat').innerHTML+=Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+let qd=[],q=null,qdone=false,qh=0,qt=0;const Q=x=>x[0]+'|'+x[2]+'|'+x[1];
+const ask=()=>{if(!qd.length){const a=shuf(QUIZ.filter(x=>!$('qcat').value||x[0]===$('qcat').value)),f=x=>{const r=S.q[Q(x)];return !r?1:r[2]?0:2};qd=a.sort((x,y)=>f(x)-f(y))}
+ q=qd.shift();qdone=false;$('qq').innerHTML=`<p>${q[1]}</p><p ${hasKo(q[2])?'lang="ko"':'style="font-weight:700"'}>${q[2]}</p>`;
+ $('qo').innerHTML=shuf([q[3],...q[4]]).map(o=>`<button class="opt" data-v="${o}" ${hasKo(o)?'lang="ko"':''}>${o}</button>`).join('');$('qw').innerHTML='';$('qn').hidden=true;$('qs').textContent=qt?`${qt}問中 ${qh}問正解`:CATS[q[0]]};
+$('qo').onclick=e=>{const b=e.target.closest('button');if(!b||qdone)return;qdone=true;const ok=b.dataset.v===q[3],r=S.q[Q(q)]||[0,0,0];qt++;if(ok)qh++;
+ S.q[Q(q)]=[r[0]+ok,r[1]+!ok,ok?0:1];save();mark($('qo'),b,q[3]);
+ const full=hasKo(q[2])?q[2].replace('(　)',q[3]):q[3];
+ $('qw').innerHTML=`<h2>${ok?'正解です':'正解は '+(hasKo(q[3])?ko(q[3]):q[3])}</h2><p>${q[5]}</p><button class="say" data-say="${full}">正しい文を聞く</button>`;$('qs').textContent=`${qt}問中 ${qh}問正解`;$('qn').hidden=false;log()};
+$('qn').onclick=()=>{ask();scrollTo(0,0)};$('qcat').onchange=()=>{qd=[];ask()};
+
+// 会話
+let T=null,ti=0,th=0,tdone=false;
+const scenes=()=>{$('scenes').innerHTML=TALKS.map((t,i)=>`<button class="scene" data-i="${i}"><span>${t.t}</span><small>${S.t[t.t]!=null?S.t[t.t]+'/'+t.q.length:'まだ'}</small></button>`).join('')};
+const turn=()=>{const [k,j,o]=T.q[ti];tdone=false;$('msgs').insertAdjacentHTML('beforeend',`<div class="msg"><small>${T.w}</small>${ko(k)}<small class="tr" hidden>${j}</small></div>`);
+ $('po').innerHTML=shuf(o).map(x=>`<button class="opt" lang="ko" data-v="${x[0]}">${x[0]}</button>`).join('');$('pw').innerHTML=`<div class="row"><button class="say" data-say="${k}">聞く</button><button class="say" id="tr">訳を見る</button></div>`;
+ $('tr').onclick=()=>{$('msgs').lastElementChild.querySelector('.tr').hidden=false;$('tr').disabled=true};$('pn').hidden=true};
+$('scenes').onclick=e=>{const b=e.target.closest('button');if(!b)return;T=TALKS[b.dataset.i];ti=th=0;$('scenes').hidden=true;$('play').hidden=false;$('pt').textContent=T.t;$('pd').textContent=T.d;$('msgs').innerHTML='';turn();scrollTo(0,0)};
+const leave=()=>{$('play').hidden=true;$('scenes').hidden=false;scenes()};$('back').onclick=leave;
+$('po').onclick=e=>{const b=e.target.closest('button');if(!b||tdone)return;tdone=true;const o=T.q[ti][2],g=o[0][0],ok=b.dataset.v===g;if(ok)th++;mark($('po'),b,g);
+ $('msgs').lastElementChild.querySelector('.tr').hidden=false;const last=ti===T.q.length-1;
+ $('pw').innerHTML=`<h2>${ok?'自然な返事です':'もっと自然な返事があります'}</h2>`+(ok?o:[o.find(x=>x[0]===b.dataset.v),o[0]]).map(x=>`<p>${ko('<b>'+x[0]+'</b>')}<br>${x[1]}</p>`).join('')+`<button class="say" data-say="${g}">自然な返事を聞く</button>`+(last?`<p style="margin-top:12px"><b>${T.q.length}回のうち${th}回、自然に返せました。</b></p>`:'');
+ if(last){S.t[T.t]=Math.max(S.t[T.t]||0,th);save();log()}$('pn').textContent=last?'ほかの場面へ':'会話を続ける';$('pn').hidden=false};
+$('pn').onclick=()=>{if(ti===T.q.length-1){leave();scrollTo(0,0);return}$('msgs').insertAdjacentHTML('beforeend',`<div class="msg me">${ko(T.q[ti][2][0][0])}</div>`);ti++;turn();$('msgs').lastElementChild.scrollIntoView({block:'center'})};
+
+// 言葉: w 覚えた単語
+$('wcat').innerHTML+=Object.entries(WCATS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+const wcount=()=>$('wn').textContent=`${WORDS.filter(x=>S.w[x[1]]).length}/${WORDS.length} 覚えた`;
+const exs=(k,j)=>`<div class="ex row" style="align-items:center"><div>${ko(k)}<br>${j}</div><button class="say" style="flex:none" data-say="${k}">聞く</button></div>`;
+const wstate=x=>S.w[x[1]]?'覚えた':'';
+const wdraw=()=>{const f=$('wcat').value,hid=$('whide').checked;$('wl').innerHTML=Object.entries(WCATS).filter(([k])=>!f||k===f).map(([k,v])=>`<h2>${v}</h2>`+WORDS.filter(x=>x[0]===k).map((x,i)=>`<details${!hid&&!i&&k===(f||'n')?' open':''} data-w="${x[1]}"><summary>${ko(x[1])}<small>${wstate(x)}</small><span class="mean"${hid?' hidden':''}>${x[2]}</span><span class="more"></span></summary><div class="wb">${hid?`<p><b>${x[2]}</b></p>`:''}<p>${x[3]}</p><p><b>違い</b><br>${x[4]}</p>${exs(x[5],x[6])}${exs(x[7],x[8])}<div class="row"><button data-say="${x[1]}">単語を聞く</button><button class="wk">${S.w[x[1]]?'覚えたを取り消す':'覚えた'}</button></div></div></details>`).join('')).join('');wcount()};
+$('wcat').onchange=$('whide').onchange=wdraw;
+$('wl').onclick=e=>{const b=e.target.closest('.wk');if(!b)return;const d=b.closest('details'),x=WORDS.find(y=>y[1]===d.dataset.w);if(S.w[x[1]])delete S.w[x[1]];else S.w[x[1]]=1;save();b.textContent=S.w[x[1]]?'覚えたを取り消す':'覚えた';d.querySelector('summary small').textContent=wstate(x);wcount()};
+
+// 発音
+let L=null,lw='',ldone=true,lh=0,lt=0;
+const lset=()=>{const p=PAIRS.filter(x=>x!==L);L=p[Math.random()*p.length|0];lw=L[1][Math.random()*L[1].length|0][0];ldone=false;$('lo').innerHTML=L[1].map(([w,m])=>`<button class="opt" data-v="${w}"><b lang="ko">${w}</b>　${m}</button>`).join('');$('lw').innerHTML='';$('lplay').textContent='音を聞く'};
+$('lplay').onclick=()=>{if(ldone)lset();say(lw);$('lplay').textContent='もう一度聞く'};
+$('lo').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(ldone){say(b.dataset.v);return}ldone=true;const ok=b.dataset.v===lw;lt++;if(ok)lh++;mark($('lo'),b,lw);$('lw').innerHTML=`<p><b>${ok?'正解です':'正解は '+ko(lw)}</b>（${L[0]}）<br>単語を押すと、聞き比べができます。</p>`;$('ls').textContent=`${lt}問中 ${lh}問`;$('lplay').textContent='次の音を聞く'};
+$('rules').innerHTML=SOUNDS.map(([t,d,x])=>`<h2>${t}</h2><p>${d}</p>`+x.map(([w,p,m])=>`<div class="snd"><div>${ko(w)}<small>${m}</small></div><button class="pr" data-p="${p}">発音は？</button><button class="say" data-say="${w}">聞く</button></div>`).join('')).join('');
+$('rules').onclick=e=>{const b=e.target.closest('.pr');if(b){b.innerHTML=ko('['+b.dataset.p+']');b.classList.add('on')}};
+
+// 記録
+const known=()=>CARDS.filter(c=>R(c)?.b>=2).length;
+const rowsOf=()=>{const f=$('find').value.trim();return CARDS.filter(c=>!f||c[0].includes(f)||c[1].includes(f))};
+const state=c=>{const r=R(c);return !r?'まだ':r.b>=2?'覚えた':'練習中'};
+const log=()=>{let a=0,w=0;for(const x of QUIZ){const r=S.q[Q(x)];if(r){a+=r[0];w+=r[1]}}$('n1').textContent=known();$('n2').textContent=a+w?Math.round(a/(a+w)*100)+'%':'–';$('n3').textContent=TALKS.filter(t=>S.t[t.t]===t.q.length).length;
+ $('list').innerHTML=rowsOf().map(c=>`<button data-i="${CARDS.indexOf(c)}">${ko(c[0])}<small>${state(c)}</small><small>${c[1]}</small></button>`).join('')||'<p>見つかりませんでした。</p>'};
+$('find').oninput=log;$('list').onclick=e=>{const b=e.target.closest('button');if(b){cur=CARDS[b.dataset.i];open=free=true;location.hash='cards';face()}};
+let arm=0;$('reset').onclick=()=>{const b=$('reset'),off=()=>{clearTimeout(arm);arm=0;b.textContent='記録を消す'};if(!arm){b.textContent='もう一度押すと全部消えます';arm=setTimeout(off,4000);return}off();S={c:{},q:{},t:{},w:{}};again=[];extra=qh=qt=0;qd=[];save();pick();face();ask();scenes();wdraw();log()};
+
+$('start').onclick=()=>location.hash='cards';
+// お知らせ: 閉じた日付を覚えておき、新しい更新のときだけまた出す
+const md=d=>{const [,m,x]=d.split('-');return `${+m}月${+x}日`},U=UPDATES[0];let seen='';try{seen=localStorage.getItem('ko-nosub-news')||''}catch{}
+$('nd').textContent=md(U.d);$('nt').textContent=U.t;$('news').hidden=seen>=U.d;$('nx').onclick=()=>{$('news').hidden=true;try{localStorage.setItem('ko-nosub-news',U.d)}catch{}};
+$('hist').innerHTML=UPDATES.map(u=>`<li><b>${md(u.d)}</b>：${u.t}</li>`).join('');
+const V=['cards','quiz','talk','words','sound','log','guide'];
+const show=()=>{const n=location.hash.slice(1),v=V.includes(n)?n:'cards';for(const s of V)$(s).hidden=s!==v;for(const a of document.querySelectorAll('nav a'))a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(v==='cards'&&!cur){pick();face()}want='';hush();if(v!=='log'&&v!=='guide')load(v).catch(()=>{});scrollTo(0,0)};
+addEventListener('hashchange',show);pick();face();ask();scenes();wdraw();lset();log();show();
+}
+</script>
+</body>
+</html>
