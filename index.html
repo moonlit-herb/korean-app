@@ -23,12 +23,12 @@ h1{font-size:21px;line-height:1.3;margin:0}h2{font-size:20px;line-height:1.4;mar
 </head>
 <body>
 <style>
-header{padding-top:10px;display:flex;justify-content:space-between;align-items:center;gap:12px}header a{color:var(--a);font-weight:700;padding:10px 0}
+header{padding-top:10px;display:flex;justify-content:space-between;align-items:center;gap:12px}header a{color:var(--a);font-weight:700;padding:10px 0}header h1 a{display:block;color:inherit;text-decoration:none}
 nav{display:flex;margin-block:8px 14px}
 nav a{flex:1 1 auto;text-align:center;white-space:nowrap;padding:11px 2px;font-weight:700;font-size:15px;color:var(--dim);text-decoration:none;border-bottom:3px solid var(--line)}
 nav a[aria-current]{color:var(--a);border-color:var(--a)}
 </style>
-<header><h1>字幕なしの韓国語</h1><a href="#guide">使い方</a></header>
+<header><h1><a href="#cards" id="home">字幕なしの韓国語</a></h1><a href="#guide">使い方</a></header>
 <style>#news{display:flex;gap:10px;align-items:flex-start;max-width:680px;margin:8px auto 0;padding:10px 14px;background:var(--soft);border-left:4px solid var(--a);border-radius:8px}#news p{margin:0;flex:1}#news button{flex:none;min-height:40px;padding:4px 12px;font-size:14px}
 @media(max-width:712px){#news{margin-inline:16px}}</style>
 <div id="news" role="status" hidden><p><b id="nd"></b> 制作者より、新しい内容を追加しました。<br><small id="nt"></small></p><button id="nx">閉じる</button></div>
@@ -286,6 +286,8 @@ const log=()=>{let a=0,w=0;for(const x of QUIZ){const r=S.q[Q(x)];if(r){a+=r[0];
 $('find').oninput=log;$('list').onclick=e=>{const b=e.target.closest('button');if(b){cur=CARDS[b.dataset.i];open=free=true;$('lview').hidden=true;$('cview').hidden=false;location.hash='cards';face()}};
 let arm=0;$('reset').onclick=()=>{const b=$('reset'),off=()=>{clearTimeout(arm);arm=0;b.textContent='記録を消す'};if(!arm){b.textContent='もう一度押すと全部消えます';arm=setTimeout(off,4000);return}off();S={c:{},q:{},t:{},w:{}};again=[];mode=false;picks=[];extra=qh=qt=0;qd=[];save();pick();face();ask();scenes();wdraw();log()};
 
+// 題名: カードの最初の画面へ戻る
+$('home').onclick=()=>{if(!$('lview').hidden)lshow(false);if(free){pick();face()}scrollTo(0,0)};
 $('start').onclick=()=>location.hash='cards';
 // お知らせ: 閉じた日付を覚えておき、新しい更新のときだけまた出す
 const md=d=>{const [,m,x]=d.split('-');return `${+m}月${+x}日`},U=UPDATES[0];let seen='';try{seen=localStorage.getItem('ko-nosub-news')||''}catch{}
